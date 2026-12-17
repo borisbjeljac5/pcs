@@ -74,5 +74,6 @@
     "dist:win": "electron-builder --win nsis portable --x64",
     "start": "electron ."
   },
-  "version": "0.1.0"
+  "version": "0.1.0",
+  "homepage": "https://github.com/borisbjeljac5/pcs"
 }
