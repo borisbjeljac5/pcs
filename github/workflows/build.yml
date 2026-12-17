@@ -1,0 +1,59 @@
+name: Build desktop app
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            args: --win nsis portable --x64
+            artifact: windows
+          - os: ubuntu-latest
+            args: --linux AppImage deb --x64
+            artifact: linux
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Generate app icon
+        shell: bash
+        run: |
+          python3 -m pip install --quiet pillow || python -m pip install --quiet pillow
+          python3 ../scripts/make_icon.py || python ../scripts/make_icon.py
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Build installers
+        run: npx electron-builder ${{ matrix.args }} --publish never
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: pocket-card-studio-${{ matrix.artifact }}
+          path: |
+            desktop/dist/*.exe
+            desktop/dist/*.AppImage
+            desktop/dist/*.deb
+          if-no-files-found: error
+      - name: Publish to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            desktop/dist/*.exe
+            desktop/dist/*.AppImage
+            desktop/dist/*.deb
+          generate_release_notes: true
