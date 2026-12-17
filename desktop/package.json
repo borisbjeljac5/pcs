@@ -1,0 +1,78 @@
+{
+  "author": {
+    "name": "Boris Bjeljac",
+    "email": "borisbjeljac5@gmail.com"
+  },
+  "build": {
+    "appId": "works.voros.pocketcardstudio",
+    "artifactName": "Pocket-Card-Studio-${version}-${os}-${arch}.${ext}",
+    "deb": {
+      "depends": [
+        "libgtk-3-0",
+        "libnotify4",
+        "libnss3",
+        "libxss1",
+        "libxtst6",
+        "xdg-utils",
+        "libatspi2.0-0",
+        "libuuid1",
+        "libsecret-1-0"
+      ]
+    },
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**/*",
+      "package.json"
+    ],
+    "linux": {
+      "category": "Graphics",
+      "description": "Design, proof and print nursing pocket cards. Fully vector studio with Slovenian card text, clinical governance, safety checks and CMYK print export.",
+      "icon": "build/icon.png",
+      "synopsis": "Nursing pocket card designer",
+      "target": [
+        "AppImage",
+        "deb"
+      ]
+    },
+    "nsis": {
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "oneClick": false,
+      "perMachine": false,
+      "shortcutName": "Pocket Card Studio"
+    },
+    "portable": {
+      "artifactName": "Pocket-Card-Studio-${version}-Windows-portable.exe"
+    },
+    "productName": "Pocket Card Studio",
+    "win": {
+      "icon": "build/icon.png",
+      "signAndEditExecutable": false,
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    }
+  },
+  "description": "Pocket Card Studio - nursing pocket card designer",
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^24.13.3"
+  },
+  "license": "UNLICENSED",
+  "main": "main.js",
+  "name": "pocket-card-studio",
+  "private": true,
+  "scripts": {
+    "dist:all": "electron-builder --win nsis portable --linux AppImage deb --x64",
+    "dist:linux": "electron-builder --linux AppImage deb --x64",
+    "dist:win": "electron-builder --win nsis portable --x64",
+    "start": "electron ."
+  },
+  "version": "0.1.0"
+}
